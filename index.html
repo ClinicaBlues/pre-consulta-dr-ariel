@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181818">
+<meta name="robots" content="noindex,nofollow">
+<title>Pré-consulta · Dr. Ariel Dominianni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  --ink:#181818; --graf:#525252; --mut:#8A8580; --bronze:#997548; --bronze-d:#7E5F39;
+  --tan:#CCA881; --sand:#EED8BF; --sand-w:#F8EFE4; --paper:#FCFAF7; --line:#E9E1D6; --line2:#F2ECE4;
+  --red:#A63A2B; --red-w:#FBEFEC;
+  --r:16px; --shadow:0 1px 2px rgba(24,24,24,.04),0 10px 30px rgba(24,24,24,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Raleway',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.serif{font-family:'Bitter',Georgia,serif}
+
+/* ---------- topo ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(252,250,247,.94);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line2)}
+.hbar{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;flex:none;background:var(--sand) center/cover no-repeat;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--tan);display:flex;align-items:center;justify-content:center;font-family:'Bitter',serif;font-weight:600;color:var(--bronze-d);font-size:15px}
+.who{line-height:1.15;min-width:0}
+.who b{font-family:'Bitter',serif;font-weight:600;font-size:16px;display:block;white-space:nowrap}
+.who small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+.spacer{flex:1}
+.saved{font-size:11px;color:var(--bronze-d);background:var(--sand-w);border:1px solid var(--line);padding:4px 10px;border-radius:99px;opacity:0;transition:opacity .3s;white-space:nowrap}
+.saved.on{opacity:1}
+.progress{height:3px;background:var(--line2)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tan),var(--bronze));transition:width .35s cubic-bezier(.4,0,.2,1)}
+
+main{max-width:680px;margin:0 auto;padding:22px 16px 130px;position:relative}
+.step-k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+h1{font-family:'Bitter',serif;font-weight:600;font-size:clamp(28px,7.4vw,40px);line-height:1.12;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--bronze);font-weight:500}
+h2{font-family:'Bitter',serif;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.2;margin:6px 0 6px}
+.lead{color:var(--graf);font-size:15px;line-height:1.6}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;box-shadow:var(--shadow);margin-top:16px}
+.anim{animation:in .32s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- boas-vindas ---------- */
+.hero{display:grid;grid-template-columns:1fr;gap:6px;align-items:end}
+.hero-img{position:relative;height:300px;margin:0 -16px;overflow:hidden}
+.hero-img::before{content:"";position:absolute;left:50%;top:22px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--sand) 0,var(--sand-w) 60%,transparent 71%)}
+.hero-img::after{content:"";position:absolute;left:50%;top:10px;width:290px;height:290px;margin-left:-145px;border-radius:50%;border:1px solid var(--tan);opacity:.55}
+.hero-img img{position:absolute;left:50%;bottom:0;height:290px;transform:translateX(-50%);z-index:1;object-fit:contain}
+.hero-img .fade{position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,var(--paper));z-index:2}
+.facts{display:grid;gap:10px;margin:18px 0 4px}
+.fact{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--graf)}
+.fact i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tan);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:13px}
+.fact b{color:var(--ink);font-weight:600}
+.privacy-note{font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.5}
+
+/* ---------- perguntas ---------- */
+.q{margin-top:22px}
+.q:first-child{margin-top:4px}
+.q>.lbl{display:block;font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.38}
+.q .req{color:var(--bronze)}
+.q .hint{font-size:13px;color:var(--mut);margin:-4px 0 9px;line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row2 .q,.row3 .q{margin-top:22px}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(153,117,72,.14)}
+input::placeholder,textarea::placeholder{color:#B5AEA6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:10px 15px;font-size:14.5px;cursor:pointer;user-select:none;color:var(--ink);line-height:1.25;transition:all .15s}
+.chip:hover{border-color:var(--tan)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.scale .chip{padding:10px 0;text-align:center;border-radius:9px;font-weight:700;font-size:14px}
+.scale-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:5px}
+.big{display:grid;gap:9px}
+.big .opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 15px;cursor:pointer;transition:all .15s}
+.big .opt b{display:block;font-size:15.5px;font-weight:700}
+.big .opt span{display:block;font-size:13.5px;color:var(--graf);margin-top:2px;line-height:1.45}
+.big .opt.on{border-color:var(--bronze);background:var(--sand-w);box-shadow:inset 4px 0 0 var(--bronze)}
+.lik{border-top:1px solid var(--line2);padding:14px 0 4px}
+.lik:first-of-type{border-top:0;padding-top:4px}
+.lik .t{font-size:14.5px;font-weight:600;margin-bottom:8px}
+.lik .chips .chip{font-size:13.5px;padding:8px 12px}
+.intro{background:var(--sand-w);border-left:3px solid var(--bronze);padding:11px 13px;border-radius:8px;font-size:13.5px;color:var(--graf);margin:2px 0 6px;line-height:1.5}
+.consent{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--graf);cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--bronze)}
+.err{color:var(--red);font-size:13.5px;margin-top:14px;display:none;font-weight:600}
+.q.miss>.lbl{color:var(--red)}
+.q.miss input,.q.miss textarea{border-color:var(--red)}
+
+/* ---------- navegação ---------- */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+nav .in{max-width:680px;margin:0 auto;display:flex;gap:10px}
+button{font:inherit;font-size:16px;font-weight:700;border-radius:13px;padding:15px 18px;border:0;cursor:pointer;transition:transform .1s,opacity .2s}
+button:active{transform:scale(.98)}
+.b1{flex:1;background:var(--ink);color:#fff;letter-spacing:.01em}
+.b1 .arr{color:var(--tan);margin-left:6px}
+.b2{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.55}
+
+/* ---------- conclusão ---------- */
+.done{text-align:center;padding:12px 4px}
+.done .seal{width:84px;height:84px;margin:6px auto 14px;border-radius:50%;background:var(--sand-w);border:1px solid var(--tan);display:flex;align-items:center;justify-content:center}
+.done .seal svg{width:38px;color:var(--bronze)}
+.next{text-align:left;margin-top:18px;display:grid;gap:10px}
+.next div{display:flex;gap:10px;font-size:14.5px;color:var(--graf)}
+.next div::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--bronze);margin-top:8px}
+.foot{font-size:11.5px;color:var(--mut);text-align:center;margin-top:22px;line-height:1.6}
+.foot a{color:var(--bronze-d)}
+.testmode{background:#FFF7E0;border:1px dashed #D9B44A;color:#7A5C00;font-size:12px;padding:8px 10px;border-radius:8px;margin-top:14px;text-align:center}
+@media (max-width:420px){.row3{grid-template-columns:1fr 1fr}.row3 .q:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="avatar" id="avatar">AD</div>
+    <div class="who"><b id="hName">Dr. Ariel Dominianni</b><small id="hSub">Pré-consulta</small></div>
+    <div class="spacer"></div>
+    <div class="saved" id="saved">Salvo neste aparelho</div>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+</header>
+
+<main><div id="app"></div></main>
+<nav id="nav"><div class="in"><button class="b2" id="bBack" type="button">Voltar</button><button class="b1" id="bNext" type="button">Continuar</button></div></nav>
+
+<script>
+(function(){
+'use strict';
+var CFG = window.PRE_CONFIG || {};
+var KEY = 'ariel-pre-v1';
+var params = new URLSearchParams(location.search);
+var S = load() || { step: -1, a: {} };
+if (params.get('origem')) S.a._origem = params.get('origem');
+
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } }
+var savedT;
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); var p=document.getElementById('saved'); p.classList.add('on'); clearTimeout(savedT); savedT=setTimeout(function(){p.classList.remove('on');},1200);} catch(e){} }
+function clear(){ try { localStorage.removeItem(KEY); } catch(e){} }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function has(arr, v){ return Array.isArray(arr) && arr.indexOf(v) > -1; }
+function idade(n){ if(!n) return ''; var d=new Date(n+'T12:00:00'), h=new Date(), a=h.getFullYear()-d.getFullYear(); if(h.getMonth()<d.getMonth()||(h.getMonth()===d.getMonth()&&h.getDate()<d.getDate())) a--; return isNaN(a)||a<0||a>120?'':a; }
+
+/* ---------- cabeçalho com a marca ---------- */
+(function(){
+  var av = document.getElementById('avatar');
+  if (CFG.photoRound) { var im = new Image(); im.onload=function(){ av.style.backgroundImage='url("'+CFG.photoRound+'")'; av.textContent=''; }; im.src = CFG.photoRound; }
+  if (CFG.doctorName) document.getElementById('hName').textContent = CFG.doctorName;
+})();
+
+/* =====================================================================
+   PERGUNTAS
+   ===================================================================== */
+var OBJ_EMAG='Emagrecer com saúde', OBJ_MASSA='Ganhar massa muscular e performance', OBJ_MENO='Menopausa e climatério',
+    OBJ_HORM='Reposição e saúde hormonal', OBJ_ENER='Mais energia e disposição', OBJ_VIT='Vitaminas e injetáveis';
+var NAO_SEI = 'Ainda não sei';
+var NADA = /^(Nenhum|Nenhuma|Nada|Ninguém|Ninguém além de mim|Nunca tentei)$/;
+
+var IMPACTO = [
+  ['i_energia','Energia e disposição para o dia'],
+  ['i_sono','Qualidade do sono'],
+  ['i_auto','Autoestima e como me vejo no espelho'],
+  ['i_libido','Libido e vida a dois'],
+  ['i_humor','Humor, paciência e ansiedade'],
+  ['i_rotina','Rendimento no trabalho e na rotina']
+];
+var IMP_O = ['Nada','Pouco','Moderado','Bastante','Muito'];
+var PHQ_O = ['Nenhuma vez','Vários dias','Mais da metade dos dias','Quase todos os dias'];
+
+function STEPS(){ var a = S.a; return [
+ { k:'Você', t:'Vamos começar por <em>você</em>', lead:'Seus dados para o Dr. Ariel e a equipe te identificarem.', q:[
+   {id:'nome', t:'Nome completo', type:'text', req:1, ac:'name'},
+   {row:'2', q:[ {id:'nasc', t:'Data de nascimento', type:'dob', req:1, ph:'dd/mm/aaaa'}, {id:'sexo', t:'Sexo', type:'one', o:['Feminino','Masculino'], req:1} ]},
+   {row:'2', q:[ {id:'whats', t:'WhatsApp', type:'tel', req:1, ph:'(31) 9 0000-0000', ac:'tel'}, {id:'email', t:'E-mail', type:'email', ac:'email'} ]},
+   {id:'cidade', t:'Cidade onde mora', type:'text', ph:'Ex.: Belo Horizonte'},
+   {id:'modal', t:'Sua consulta será', type:'one', o:['Presencial em BH','Online','Ainda não sei']},
+   {id:'origem', t:'Como você chegou até o Dr. Ariel?', type:'one', o:['Instagram','Indicação de paciente','Indicação de médico ou profissional','Google','Site','Outro']}
+ ]},
+ { k:'O que você busca', t:'O que te traz à <em>consulta</em>', lead:'Esta é a parte mais importante. Escreva com as suas palavras: não existe resposta errada.', q:[
+   {id:'objetivo', t:'O que você busca hoje?', hint:'Pode marcar mais de um.', type:'multi', req:1, o:[OBJ_EMAG,OBJ_MASSA,OBJ_MENO,OBJ_HORM,OBJ_ENER,OBJ_VIT,'Outro']},
+   {id:'queixa', t:'Com as suas palavras, o que mais te incomoda hoje?', type:'area', req:1, ph:'Ex.: Engordei 12 kg nos últimos dois anos, ando cansada e sem vontade de treinar…'},
+   {id:'tempo', t:'Há quanto tempo isso te incomoda?', type:'one', o:['Menos de 6 meses','6 meses a 1 ano','1 a 3 anos','Mais de 3 anos']},
+   {show:function(){ return has(a.objetivo,OBJ_EMAG) || has(a.objetivo,OBJ_MASSA); }, row:'3', q:[
+     {id:'peso', t:'Peso atual (kg)', type:'number', ph:'Ex.: 82'},
+     {id:'altura', t:'Altura (cm)', type:'number', ph:'Ex.: 165'},
+     {id:'pesoMeta', t:'Peso que gostaria (kg)', type:'number', ph:'Ex.: 68'} ]},
+   {show:function(){ return has(a.objetivo,OBJ_EMAG); }, id:'tentou', t:'O que você já tentou para emagrecer?', type:'multi', o:['Dieta por conta própria','Nutricionista','Academia ou treino','Remédio oral','Caneta (semaglutida, tirzepatida…)','Nunca tentei']},
+   {show:function(){ return has(a.tentou,'Caneta (semaglutida, tirzepatida…)') || has(a.tentou,'Remédio oral'); }, id:'medEmag', t:'Qual medicação usou ou usa, e como foi?', type:'text', ph:'Ex.: Mounjaro 5 mg por 3 meses, parei pelo custo'},
+   {show:function(){ return a.sexo==='Feminino' && (has(a.objetivo,OBJ_MENO) || has(a.objetivo,OBJ_HORM) || idade(a.nasc)>=40); }, id:'fase', t:'Sobre o seu ciclo hoje', type:'one', o:['Menstruo regularmente','Ciclos irregulares','Parei de menstruar há menos de 1 ano','Parei há mais de 1 ano','Uso DIU ou anticoncepcional contínuo','Fiz histerectomia']},
+   {show:function(){ return a.sexo==='Feminino' && (has(a.objetivo,OBJ_MENO) || has(a.objetivo,OBJ_HORM) || /Parei|irregulares/.test(a.fase||'')); }, id:'sintF', t:'O que você tem sentido?', hint:'Marque o que aparece com frequência.', type:'multi', o:['Ondas de calor (fogachos)','Suor noturno','Insônia','Baixa libido','Secura íntima','Irritabilidade ou choro fácil','Ganho de peso na barriga','Dores nas articulações','Queda de cabelo','Nenhum destes']},
+   {show:function(){ return a.sexo==='Masculino' && (has(a.objetivo,OBJ_HORM) || has(a.objetivo,OBJ_ENER) || has(a.objetivo,OBJ_MASSA)); }, id:'sintM', t:'O que você tem sentido?', hint:'Marque o que aparece com frequência.', type:'multi', o:['Cansaço que não melhora com descanso','Baixa libido','Ereções mais fracas','Perda de massa muscular','Ganho de gordura na barriga','Desânimo ou irritação','Dificuldade de concentração','Nenhum destes']},
+   {id:'expect', t:'O que você espera desta consulta?', hint:'Pode marcar mais de um.', type:'multi', req:1, o:['Entender o que está acontecendo com o meu corpo','Começar um tratamento com medicação, se indicado','Avaliar e cuidar dos meus hormônios','Ter um plano de alimentação, treino e hábitos','Ser acompanhado(a) até chegar no meu objetivo','Manter os resultados a longo prazo','Uma segunda opinião']}
+ ]},
+ { k:'Seu momento', t:'Como você está <em>hoje</em>', intro:'Respostas rápidas. Elas mostram ao Dr. Ariel o peso real disso no seu dia a dia e servem de ponto de partida para medir a sua evolução.', q:[
+   {id:'atrapalha', t:'De 0 a 10, quanto isso atrapalha a sua vida hoje?', type:'scale', req:1, l:['nada','muito']},
+   {lik:IMPACTO, t:'Nas últimas 4 semanas, quanto a sua saúde afetou…', o:IMP_O, req:1},
+   {lik:[['phq1','Pouco interesse ou pouco prazer em fazer as coisas'],['phq2','Se sentiu para baixo, desanimado(a) ou sem perspectiva']], t:'Nas últimas 2 semanas, com que frequência você…', o:PHQ_O, req:1}
+ ]},
+ { k:'O que está em jogo', t:'Onde você quer <em>chegar</em>', lead:'Estas perguntas não são sobre sintomas, são sobre a sua vida. Elas ajudam o Dr. Ariel a montar um caminho do tamanho do que você precisa.', q:[
+   {id:'afetados', t:'Além de você, quem mais sente os efeitos disso?', type:'multi', o:['Cônjuge ou companheiro(a)','Filhos','Pais','Trabalho ou equipe','Amigos e vida social','Ninguém além de mim']},
+   {id:'afetadosComo', show:function(){ return (a.afetados||[]).length && !has(a.afetados,'Ninguém além de mim'); }, t:'De que forma?', type:'text', ph:'Opcional'},
+   {id:'seisMeses', t:'Daqui a 6 meses, como você quer estar?', hint:'Imagine que deu certo. O que mudou no seu corpo, na sua energia, na sua rotina?', type:'area', req:1, ph:'Ex.: Com 10 kg a menos, dormindo bem, com disposição para brincar com meus filhos e voltar a usar as roupas que gosto…'},
+   {id:'valeuPena', t:'O que precisa acontecer para você dizer "valeu a pena"?', type:'text', ph:'Opcional'},
+   {id:'prontidao', t:'De 0 a 10, o quanto você se sente pronto(a) para começar um tratamento agora?', type:'scale', req:1, l:['ainda não','quero começar já']},
+   {id:'conducao', t:'Depois da consulta, como você prefere ser conduzido(a)?', type:'big', req:1, o:[
+     ['Uma orientação pontual','Quero entender o meu caso e sair com as orientações principais.'],
+     ['Um tratamento direcionado','Quero tratar com acompanhamento médico próximo nos primeiros meses, com ajustes e reavaliações.'],
+     ['Um acompanhamento completo','Quero o tratamento médico junto com treino orientado e acompanhamento de perto, para ter o melhor resultado.'],
+     [NAO_SEI,'Prefiro ouvir o Dr. Ariel e decidir na consulta.'] ]},
+   {id:'decide', t:'Quem decide sobre o seu tratamento junto com você?', type:'one', req:1, o:['Só eu','Eu e meu cônjuge','Eu e minha família','Outra pessoa']},
+   {id:'decidePresente', show:function(){ return a.decide && a.decide!=='Só eu'; }, t:'Essa pessoa vai estar com você na consulta?', type:'one', o:['Sim','Não','Por vídeo ou telefone']}
+ ]},
+ { k:'Para finalizar', t:'Sua <em>saúde</em> em geral', lead:'Quase lá. Se não souber algum item, deixe em branco e traga na consulta.', q:[
+   {id:'doencas', t:'Você tem ou já teve algum destes?', type:'multi', o:['Pressão alta','Diabetes ou pré-diabetes','Colesterol ou triglicérides alto','Tireoide','Esteatose (gordura no fígado)','Ansiedade ou depressão','Pancreatite','Cálculo na vesícula','Trombose','Câncer','Nenhum']},
+   {id:'remedios', t:'Remédios, vitaminas ou hormônios que usa hoje', hint:'Nome e dose, se souber.', type:'area', ph:'Ex.: Losartana 50 mg; vitamina D 2.000 UI…'},
+   {id:'alergias', t:'Alergias', type:'text', ph:'Remédios, alimentos… ou "nenhuma"'},
+   {show:function(){ return a.sexo==='Feminino' && !(idade(a.nasc) > 55); }, id:'gest', t:'Está grávida, amamentando ou planejando engravidar?', type:'one', o:['Não','Grávida','Amamentando','Planejando engravidar']},
+   {row:'2', q:[ {id:'ativ', t:'Atividade física', type:'one', o:['Não pratico','1 a 2x por semana','3x ou mais']}, {id:'alcool', t:'Bebida alcoólica', type:'one', o:['Não bebo','Socialmente','Toda semana']} ]},
+   {id:'exames', t:'Tem exames de sangue dos últimos 6 meses?', type:'one', o:['Sim, vou levar ou enviar','Não tenho']},
+   {id:'obs', t:'Algo mais que o Dr. Ariel precisa saber?', type:'area', ph:'Opcional'},
+   {id:'lgpd', type:'consent', req:1}
+ ]}
+]; }
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+var app=document.getElementById('app'), bN=document.getElementById('bNext'), bB=document.getElementById('bBack'), nav=document.getElementById('nav'), prog=document.getElementById('prog');
+
+function visible(q){ return !q.show || q.show(); }
+function flat(st){ var out=[]; st.q.forEach(function(q){ if(!visible(q)) return; if(q.row) q.q.forEach(function(x){ out.push(x); }); else out.push(q); }); return out; }
+
+function welcome(){
+  nav.style.display='none'; prog.style.width='0';
+  document.getElementById('hSub').textContent = CFG.crm || 'Pré-consulta';
+  var h = '<div class="anim">';
+  if (CFG.photoHero) h += '<div class="hero-img"><img src="'+esc(CFG.photoHero)+'" alt="'+esc(CFG.doctorName)+'" onerror="this.parentNode.style.display=\'none\'"><div class="fade"></div></div>';
+  h += '<div class="step-k" style="margin-top:6px">Pré-consulta</div>';
+  h += '<h1>Para a sua consulta começar <em>antes de você chegar</em></h1>';
+  h += '<p class="lead" style="margin-top:12px">Olá! Aqui é o '+esc(CFG.doctorShort||'Dr. Ariel')+'. Antes do nosso encontro, quero conhecer a sua história, o que você busca e onde quer chegar. Assim a consulta rende muito mais para você.</p>';
+  h += '<div class="facts"><div class="fact"><i>5</i><div><b>Cerca de 5 minutos</b>, em 5 etapas curtas, pelo celular.</div></div>' +
+       '<div class="fact"><i>✓</i><div><b>Só o '+esc(CFG.doctorShort||'Dr. Ariel')+' recebe</b> as suas respostas. Elas não ficam visíveis para mais ninguém.</div></div>' +
+       '<div class="fact"><i>↺</i><div><b>Pode parar e voltar depois.</b> O que você preencher fica salvo neste aparelho até enviar.</div></div></div>';
+  h += '<button class="b1" id="bStart" style="width:100%;margin-top:22px">'+(Object.keys(S.a).filter(function(k){return k[0]!=='_';}).length?'Continuar de onde parei':'Começar')+' <span class="arr">→</span></button>';
+  h += foot() + '</div>';
+  app.innerHTML = h;
+  document.getElementById('bStart').onclick = function(){ S.step = S.step>=0 ? S.step : 0; if (S.step<0) S.step=0; save(); render(); };
+  window.scrollTo(0,0);
+}
+function foot(){
+  var t = '<p class="foot">'+esc(CFG.doctorName||'')+(CFG.crm?' · '+esc(CFG.crm):'')+'<br>'+esc(CFG.address||'')+'<br>'+esc(CFG.online||'');
+  if (CFG.supportWhatsapp) t += '<br>Dúvidas? <a href="https://wa.me/'+esc(CFG.supportWhatsapp)+'" target="_blank" rel="noopener">Fale com o consultório</a>';
+  t += '</p>';
+  if (!CFG.endpointUrl) t += '<div class="testmode">Modo de teste: as respostas não são enviadas (falta a URL do robô em config.js).</div>';
+  return t;
+}
+
+function render(){
+  if (S.step < 0) return welcome();
+  var ST = STEPS(); if (S.step >= ST.length) S.step = ST.length-1;
+  var st = ST[S.step];
+  nav.style.display='';
+  document.getElementById('hSub').textContent = 'Pré-consulta · ' + (S.step+1) + ' de ' + ST.length;
+  prog.style.width = Math.round((S.step+1)/(ST.length+1)*100)+'%';
+  var h = '<div class="anim"><div class="step-k">'+(S.step+1)+' de '+ST.length+' · '+esc(st.k)+'</div><h2>'+st.t+'</h2>';
+  if (st.lead) h += '<p class="lead">'+esc(st.lead)+'</p>';
+  h += '<div class="card">';
+  if (st.intro) h += '<div class="intro">'+esc(st.intro)+'</div>';
+  st.q.forEach(function(q){
+    if (!visible(q)) return;
+    if (q.row) { h += '<div class="row'+q.row+'">'+q.q.map(qHtml).join('')+'</div>'; return; }
+    h += qHtml(q);
+  });
+  h += '<div class="err" id="err">Responda os itens marcados para continuar.</div></div>' + foot() + '</div>';
+  app.innerHTML = h;
+  bind();
+  bB.style.visibility = 'visible';
+  bN.innerHTML = S.step === ST.length-1 ? 'Enviar para o '+esc(CFG.doctorShort||'Dr. Ariel')+' <span class="arr">✓</span>' : 'Continuar <span class="arr">→</span>';
+  bN.disabled = false;
+  window.scrollTo(0,0);
+}
+
+function lbl(q){ return '<span class="lbl">'+esc(q.t)+(q.req?' <span class="req">*</span>':'')+'</span>' + (q.hint?'<div class="hint">'+esc(q.hint)+'</div>':''); }
+function qHtml(q){
+  var v = S.a[q.id], h;
+  if (q.lik) {
+    h = '<div class="q" data-lik="1"><span class="lbl">'+esc(q.t)+(q.req?' <span class="req">*</span>':'')+'</span>';
+    q.lik.forEach(function(l){ h += '<div class="lik" data-id="'+l[0]+'"><div class="t">'+esc(l[1])+'</div><div class="chips">'+q.o.map(function(o,i){ return '<span class="chip'+(S.a[l[0]]===i?' on':'')+'" data-v="'+i+'">'+esc(o)+'</span>'; }).join('')+'</div></div>'; });
+    return h + '</div>';
+  }
+  h = '<div class="q" data-q="'+q.id+'">';
+  if (q.type !== 'consent') h += lbl(q);
+  var ph = q.ph ? ' placeholder="'+esc(q.ph)+'"' : '', ac = q.ac ? ' autocomplete="'+q.ac+'"' : '';
+  if (/^(text|tel|email|date|number)$/.test(q.type)) h += '<input type="'+q.type+'" data-in="'+q.id+'" value="'+esc(v||'')+'"'+ph+ac+(q.type==='number'?' inputmode="decimal"':'')+(q.type==='tel'?' inputmode="tel"':'')+'>';
+  else if (q.type==='dob') h += '<input type="text" data-dob="'+q.id+'" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="dd/mm/aaaa" value="'+esc(S.a[q.id+'Txt'] || (v ? v.split('-').reverse().join('/') : ''))+'">';
+  else if (q.type==='area') h += '<textarea data-in="'+q.id+'"'+ph+'>'+esc(v||'')+'</textarea>';
+  else if (q.type==='one') h += '<div class="chips">'+q.o.map(function(o){ return '<span class="chip'+(v===o?' on':'')+'" data-one="'+q.id+'" data-v="'+esc(o)+'">'+esc(o)+'</span>'; }).join('')+'</div>';
+  else if (q.type==='multi') h += '<div class="chips">'+q.o.map(function(o){ return '<span class="chip'+(has(v,o)?' on':'')+'" data-multi="'+q.id+'" data-v="'+esc(o)+'">'+esc(o)+'</span>'; }).join('')+'</div>';
+  else if (q.type==='big') h += '<div class="big">'+q.o.map(function(o){ return '<div class="opt'+(v===o[0]?' on':'')+'" data-one="'+q.id+'" data-v="'+esc(o[0])+'"><b>'+esc(o[0])+'</b><span>'+esc(o[1])+'</span></div>'; }).join('')+'</div>';
+  else if (q.type==='scale') { h += '<div class="scale">'; for (var i=0;i<=10;i++) h += '<span class="chip'+(v===i?' on':'')+'" data-scale="'+q.id+'" data-v="'+i+'">'+i+'</span>'; h += '</div><div class="scale-l"><span>'+esc(q.l[0])+'</span><span>'+esc(q.l[1])+'</span></div>'; }
+  else if (q.type==='consent') h += '<label class="consent"><input type="checkbox" data-ck="'+q.id+'"'+(v?' checked':'')+'><span>Autorizo o '+esc(CFG.doctorName||'médico')+' a usar estas informações para o meu atendimento e a equipe dele a entrar em contato comigo. As respostas vão apenas para o médico, ficam protegidas conforme a LGPD e posso pedir a exclusão a qualquer momento.'+(CFG.privacyUrl?' <a href="'+esc(CFG.privacyUrl)+'" target="_blank" rel="noopener">Política de privacidade</a>.':'')+' <span class="req">*</span></span></label>';
+  return h + '</div>';
+}
+
+var REFLOW = { objetivo:1, sexo:1, tentou:1, fase:1, afetados:1, decide:1 };
+function changed(id){ save(); if (REFLOW[id]) { var y = window.scrollY; var focusId = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.in : null; render(); window.scrollTo(0,y); if (focusId) { var f = app.querySelector('[data-in="'+focusId+'"]'); if (f) { f.focus(); } } } }
+
+function bind(){
+  app.querySelectorAll('[data-in]').forEach(function(el){
+    el.oninput=function(){ S.a[el.dataset.in]=el.value; save(); el.closest('.q').classList.remove('miss'); };
+  });
+  app.querySelectorAll('[data-dob]').forEach(function(el){ el.oninput=function(){
+    var d=el.value.replace(/\D/g,'').slice(0,8), f=d;
+    if (d.length>4) f=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4); else if (d.length>2) f=d.slice(0,2)+'/'+d.slice(2);
+    if (el.value!==f) el.value=f;
+    var id=el.dataset.dob; S.a[id+'Txt']=f; S.a[id]='';
+    if (d.length===8){ var dd=+d.slice(0,2), mm=+d.slice(2,4), yy=+d.slice(4), dt=new Date(yy,mm-1,dd);
+      if (dt.getFullYear()===yy && dt.getMonth()===mm-1 && dt.getDate()===dd) S.a[id]=d.slice(4)+'-'+d.slice(2,4)+'-'+d.slice(0,2); }
+    save(); el.closest('.q').classList.remove('miss'); }; });
+  app.querySelectorAll('[data-one]').forEach(function(el){ el.onclick=function(){ var id=el.dataset.one; S.a[id]=el.dataset.v; el.parentNode.querySelectorAll('[data-one]').forEach(function(c){c.classList.toggle('on', c===el);}); el.closest('.q').classList.remove('miss'); changed(id); }; });
+  app.querySelectorAll('[data-multi]').forEach(function(el){ el.onclick=function(){ var id=el.dataset.multi, arr=(S.a[id]||[]).slice(), o=el.dataset.v, i=arr.indexOf(o);
+    if (i>-1) arr.splice(i,1); else { if (NADA.test(o) || /^Nenhum destes$/.test(o)) arr=[]; else arr=arr.filter(function(x){ return !(NADA.test(x) || /^Nenhum destes$/.test(x)); }); arr.push(o); }
+    S.a[id]=arr; el.parentNode.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', arr.indexOf(c.dataset.v)>-1); }); el.closest('.q').classList.remove('miss'); changed(id); }; });
+  app.querySelectorAll('[data-scale]').forEach(function(el){ el.onclick=function(){ S.a[el.dataset.scale]=+el.dataset.v; el.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on', c===el);}); el.closest('.q').classList.remove('miss'); save(); }; });
+  app.querySelectorAll('.lik').forEach(function(row){ row.querySelectorAll('.chip').forEach(function(el){ el.onclick=function(){ S.a[row.dataset.id]=+el.dataset.v; row.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on', c===el);}); save(); }; }); });
+  app.querySelectorAll('[data-ck]').forEach(function(el){ el.onchange=function(){ S.a[el.dataset.ck]=el.checked; el.closest('.q').classList.remove('miss'); save(); }; });
+}
+
+function filled(v){ return !(v==null || v==='' || v===false || (Array.isArray(v) && !v.length)); }
+function valid(st){
+  var first=null;
+  app.querySelectorAll('.q.miss').forEach(function(e){ e.classList.remove('miss'); });
+  st.q.forEach(function(q){
+    if (!visible(q)) return;
+    var list = q.row ? q.q : [q];
+    list.forEach(function(x){
+      var bad = false;
+      if (x.lik) { bad = x.req && x.lik.some(function(l){ return !filled(S.a[l[0]]); }); }
+      else if (x.req) { bad = !filled(S.a[x.id]); }
+      if (!bad && x.type==='email' && S.a[x.id] && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.a[x.id])) bad = true;
+      if (!bad && x.type==='tel' && S.a[x.id] && String(S.a[x.id]).replace(/\D/g,'').length < 10) bad = true;
+      if (!bad && x.id==='nasc' && S.a.nasc && idade(S.a.nasc)==='') bad = true;
+      if (bad) { var el = x.lik ? app.querySelector('[data-lik]') : app.querySelector('[data-q="'+x.id+'"]'); if (el) { el.classList.add('miss'); if(!first) first=el; } }
+    });
+  });
+  return first;
+}
+
+bN.onclick = function(){
+  var ST = STEPS(), st = ST[S.step], bad = valid(st);
+  if (bad) { var e=document.getElementById('err'); e.style.display='block'; bad.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if (S.step < ST.length-1) { S.step++; save(); render(); } else submit();
+};
+bB.onclick = function(){ S.step--; save(); render(); };
+
+/* =====================================================================
+   LEITURA PARA O MÉDICO
+   ===================================================================== */
+function scores(a){
+  var soma=0, n=0; IMPACTO.forEach(function(x){ if (typeof a[x[0]]==='number'){ soma+=a[x[0]]; n++; } });
+  var idx = n ? Math.round(soma/(IMPACTO.length*4)*100) : null;
+  var faixa = idx==null?'—': idx<=20?'leve': idx<=40?'moderado': idx<=60?'importante':'grave';
+  var phq = (a.phq1||0)+(a.phq2||0);
+  var imc = (a.peso && a.altura) ? Math.round(parseFloat(String(a.peso).replace(',','.'))/Math.pow(parseFloat(String(a.altura).replace(',','.'))/100,2)*10)/10 : null;
+  if (imc && (imc<10 || imc>90)) imc = null;
+  return { impacto: idx, impactoFaixa: faixa, phq2: phq, phq2Pos: phq>=3, imc: imc };
+}
+function alerts(a, sc){
+  var L=[];
+  if (sc.phq2Pos) L.push(['r','Rastreio de humor positivo (PHQ-2 = '+sc.phq2+'/6)','Vale aprofundar humor e ansiedade na consulta (PHQ-9 completo).']);
+  if (a.gest && a.gest!=='Não') L.push(['r','Gestação / amamentação: '+a.gest,'Atenção antes de indicar medicação para emagrecimento ou hormônios.']);
+  if (has(a.doencas,'Pancreatite')) L.push(['r','Histórico de pancreatite','Relevante para análogos de GLP-1.']);
+  if (has(a.doencas,'Câncer')) L.push(['r','Histórico de câncer','Investigar antes de qualquer terapia hormonal.']);
+  if (has(a.doencas,'Trombose')) L.push(['r','Histórico de trombose','Relevante para terapia hormonal.']);
+  if (typeof a.prontidao==='number' && a.prontidao<=4) L.push(['w','Baixa prontidão para iniciar tratamento ('+a.prontidao+'/10)','Alinhar expectativa antes de propor um plano longo.']);
+  if (a.decide && a.decide!=='Só eu') L.push(['i','Decisão compartilhada: '+a.decide, a.decidePresente ? 'Presente na consulta: '+a.decidePresente : '']);
+  if (sc.imc && sc.imc>=30) L.push(['i','IMC '+String(sc.imc).replace('.',',')+' (relatado)','Faixa de obesidade pelo peso e altura informados.']);
+  return L;
+}
+function list(v){ return Array.isArray(v) ? v.join(', ') : (v==null?'':String(v)); }
+function buildSummary(){
+  var a=S.a, sc=scores(a), al=alerts(a,sc), id=idade(a.nasc);
+  var C={ink:'#181818',g:'#525252',m:'#8A8580',b:'#997548',s:'#F8EFE4',l:'#E9E1D6'};
+  var row=function(k,v){ v=list(v); if(!v) return ''; return '<tr><td style="padding:6px 14px 6px 0;color:'+C.m+';vertical-align:top;width:38%;font-size:13px">'+esc(k)+'</td><td style="padding:6px 0;font-size:14px;color:'+C.ink+'">'+esc(v).replace(/\n/g,'<br>')+'</td></tr>'; };
+  var sec=function(t,rows){ if(!rows) return ''; return '<h3 style="font-family:Georgia,serif;color:'+C.b+';font-size:16px;margin:22px 0 6px;border-bottom:1px solid '+C.l+';padding-bottom:6px">'+t+'</h3><table style="width:100%;border-collapse:collapse">'+rows+'</table>'; };
+  var h='<div style="font-family:Arial,Helvetica,sans-serif;color:'+C.ink+';max-width:680px;margin:0 auto">';
+  h+='<div style="background:#181818;color:#fff;padding:18px 20px"><div style="color:#CCA881;font-size:11px;letter-spacing:3px">PRÉ-CONSULTA · '+esc((CFG.doctorName||'').toUpperCase())+'</div>';
+  h+='<div style="font-family:Georgia,serif;font-size:22px;margin-top:6px">'+esc(a.nome)+(id!==''?' · '+id+' anos':'')+'</div>';
+  h+='<div style="color:#CFCAC4;font-size:13px;margin-top:3px">'+esc([a.sexo,a.cidade,a.modal].filter(Boolean).join(' · '))+'</div></div>';
+  // leitura rápida
+  var kp=function(n,l,d,c){ return '<td style="padding:10px;border:1px solid '+C.l+';text-align:center;width:25%"><div style="font-size:20px;font-weight:bold;color:'+(c||C.ink)+'">'+n+'</div><div style="font-size:11px;color:'+C.m+';text-transform:uppercase;letter-spacing:1px">'+l+'</div><div style="font-size:11px;color:'+C.g+'">'+d+'</div></td>'; };
+  h+='<table style="width:100%;border-collapse:collapse;margin-top:14px"><tr>'+
+     kp((typeof a.atrapalha==='number'?a.atrapalha:'—')+'/10','Atrapalha','relato do paciente')+
+     kp(sc.impacto==null?'—':sc.impacto,'Índice de impacto',sc.impactoFaixa+' · 0 a 100', sc.impacto>60?'#A63A2B':sc.impacto>40?'#997548':C.ink)+
+     kp(sc.phq2+'/6','Humor (PHQ-2)',sc.phq2Pos?'rastreio positivo':'negativo', sc.phq2Pos?'#A63A2B':C.ink)+
+     kp((typeof a.prontidao==='number'?a.prontidao:'—')+'/10','Prontidão',esc(a.conducao||''))+'</tr></table>';
+  if (al.length){ h+='<div style="margin-top:14px">'; al.forEach(function(x){ var bg=x[0]==='r'?'#FBEFEC':x[0]==='w'?'#FBF3E6':'#F3F1EE', bar=x[0]==='r'?'#A63A2B':x[0]==='w'?'#C08A2E':'#8A8580'; h+='<div style="background:'+bg+';border-left:4px solid '+bar+';padding:9px 12px;margin-bottom:6px;font-size:13.5px"><b>'+esc(x[1])+'</b>'+(x[2]?'<br><span style="color:'+C.g+'">'+esc(x[2])+'</span>':'')+'</div>'; }); h+='</div>'; }
+  h+='<div style="background:'+C.s+';border-left:4px solid '+C.b+';padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.55"><b>Busca:</b> '+esc(list(a.objetivo))+'<br><b>Queixa:</b> '+esc(a.queixa||'').replace(/\n/g,'<br>')+'<br><b>Daqui a 6 meses quer estar:</b> '+esc(a.seisMeses||'').replace(/\n/g,'<br>')+(a.valeuPena?'<br><b>Vale a pena se:</b> '+esc(a.valeuPena):'')+'</div>';
+  h+=sec('Identificação', row('Nome',a.nome)+row('Nascimento', a.nasc ? a.nasc.split('-').reverse().join('/')+(id!==''?' ('+id+' anos)':'') : '')+row('Sexo',a.sexo)+row('WhatsApp',a.whats)+row('E-mail',a.email)+row('Cidade',a.cidade)+row('Consulta',a.modal)+row('Como chegou',a.origem)+row('Link de origem',a._origem));
+  h+=sec('O que busca', row('Objetivo',a.objetivo)+row('Queixa',a.queixa)+row('Há quanto tempo',a.tempo)+row('Peso / altura / meta', [a.peso?a.peso+' kg':'',a.altura?a.altura+' cm':'',a.pesoMeta?'meta '+a.pesoMeta+' kg':''].filter(Boolean).join(' · ')+(sc.imc?' · IMC '+String(sc.imc).replace('.',','):''))+row('Já tentou',a.tentou)+row('Medicação para emagrecer',a.medEmag)+row('Ciclo',a.fase)+row('Sintomas (mulher)',a.sintF)+row('Sintomas (homem)',a.sintM)+row('Expectativa com a consulta',a.expect));
+  var imp=IMPACTO.map(function(x){ return typeof a[x[0]]==='number' ? row(x[1], IMP_O[a[x[0]]]) : ''; }).join('');
+  h+=sec('Momento atual', row('Quanto atrapalha (0–10)',a.atrapalha)+imp+row('Pouco interesse ou prazer',PHQ_O[a.phq1])+row('Para baixo, sem perspectiva',PHQ_O[a.phq2]));
+  h+=sec('O que está em jogo', row('Quem mais é afetado',a.afetados)+row('De que forma',a.afetadosComo)+row('Em 6 meses quer estar',a.seisMeses)+row('Vale a pena se',a.valeuPena)+row('Prontidão (0–10)',a.prontidao)+row('Condução preferida',a.conducao)+row('Decide com',a.decide)+row('Presente na consulta',a.decidePresente));
+  h+=sec('Saúde', row('Doenças',a.doencas)+row('Remédios em uso',a.remedios)+row('Alergias',a.alergias)+row('Gestação / amamentação',a.gest)+row('Atividade física',a.ativ)+row('Álcool',a.alcool)+row('Exames recentes',a.exames)+row('Observações',a.obs));
+  h+='<p style="color:'+C.m+';font-size:11px;margin-top:22px;line-height:1.5">Índice de impacto: 6 itens (0–4) inspirados nos domínios do SF-36, convertidos para 0–100 (0–20 leve · 21–40 moderado · 41–60 importante · 61–100 grave). PHQ-2: 2 primeiros itens do PHQ-9; ≥ 3 sugere aplicar o PHQ-9 completo. Formulário de triagem, sem valor diagnóstico. Consentimento LGPD registrado em '+new Date().toLocaleString('pt-BR')+'.</p></div>';
+
+  var txt = 'PRÉ-CONSULTA · '+(a.nome||'')+(id!==''?' · '+id+' anos':'')+'\n'+
+    'Busca: '+list(a.objetivo)+'\nQueixa: '+(a.queixa||'')+'\nEm 6 meses: '+(a.seisMeses||'')+
+    '\nAtrapalha: '+a.atrapalha+'/10 · Impacto: '+sc.impacto+' ('+sc.impactoFaixa+') · PHQ-2: '+sc.phq2+'/6 · Prontidão: '+a.prontidao+'/10'+
+    '\nCondução: '+(a.conducao||'')+' · Decide: '+(a.decide||'')+'\nWhatsApp: '+(a.whats||'');
+  var subj = (sc.phq2Pos?'[Atenção humor] ':'') + 'Pré-consulta · ' + (a.nome||'paciente') + (id!==''?' · '+id+' anos':'') + ' · ' + (list(a.objetivo).split(',')[0]||'');
+  var row_ = { data:new Date().toLocaleString('pt-BR'), nome:a.nome, idade:id, tel:a.whats, email:a.email||'', cidade:a.cidade||'', origem:[a.origem,a._origem].filter(Boolean).join(' · '),
+    objetivo:list(a.objetivo), queixa:a.queixa||'', atrapalha:a.atrapalha, impacto:sc.impacto, phq2:sc.phq2, prontidao:a.prontidao, conducao:a.conducao||'', decide:a.decide||'' };
+  return { html:h, text:txt, subject:subj, row:row_ };
+}
+
+/* =====================================================================
+   ENVIO
+   ===================================================================== */
+function submit(){
+  bN.disabled = true; bN.innerHTML = 'Enviando…';
+  var sum = buildSummary();
+  var payload = { key: CFG.writeKey, action:'ficha', teste: params.get('teste') === '1', subject: sum.subject, html: sum.html, text: sum.text, row: sum.row, patient:{ nome:S.a.nome } };
+  if (!CFG.endpointUrl) { try { console.log('MODO TESTE: payload', payload); window.__lastPayload = payload; } catch(e){} finish(); return; }
+  var ctl = ('AbortController' in window) ? new AbortController() : null, t = setTimeout(function(){ if (ctl) ctl.abort(); }, 25000);
+  fetch(CFG.endpointUrl, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+    .then(function(){ clearTimeout(t); finish(); })
+    .catch(function(){ clearTimeout(t); bN.disabled=false; bN.innerHTML='Tentar de novo'; var e=document.getElementById('err'); e.textContent='Não conseguimos enviar agora. Confira a internet e toque em "Tentar de novo". Suas respostas continuam salvas.'; e.style.display='block'; });
+}
+function finish(){
+  var nome = (S.a.nome||'').split(' ')[0], online = S.a.modal === 'Online';
+  clear(); S = { step:-1, a:{} };
+  nav.style.display='none'; prog.style.width='100%';
+  document.getElementById('hSub').textContent = 'Pré-consulta concluída';
+  var h = '<div class="anim"><div class="card done"><div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+    '<div class="step-k">Tudo certo'+(nome?', '+esc(nome):'')+'</div><h2>Suas respostas chegaram ao <em>'+esc(CFG.doctorShort||'Dr. Ariel')+'</em></h2>' +
+    '<p class="lead">Obrigado pela confiança. Com isso, a sua consulta começa já sabendo da sua história e de onde você quer chegar.</p>' +
+    '<div class="next"><div>Se tiver exames de sangue recentes, leve no dia ou envie antes pelo WhatsApp.</div><div>Se alguém participa das suas decisões, convide essa pessoa para estar junto.</div>'+(online?'<div>Na consulta online, escolha um lugar tranquilo e com boa internet.</div>':'<div>Venha com roupas leves: na consulta presencial é feita a bioimpedância.</div>')+'</div>';
+  if (CFG.supportWhatsapp) h += '<p class="foot" style="margin-top:20px">Ficou alguma dúvida? <a href="https://wa.me/'+esc(CFG.supportWhatsapp)+'" target="_blank" rel="noopener">Fale com o consultório</a></p>';
+  app.innerHTML = h + '</div></div>';
+  window.scrollTo(0,0);
+}
+
+render();
+})();
+</script>
+</body>
+</html>
