@@ -10,7 +10,7 @@ window.PRE_CONFIG = {
   // URL do robô (Google Apps Script) que recebe a ficha e manda o resumo
   // por e-mail para o Dr. Ariel. Passo a passo no LEIA-ME.md.
   // Enquanto estiver vazio, a página funciona em MODO DE TESTE (não envia nada).
-  endpointUrl: "https://script.google.com/macros/s/AKfycbzZdkGDwXJRijCSw4mcRbg1Vlak3CNOVCSqPaZFHfKDcKlmGtsjv_XT4SgY06rPt5ifPQ/exec",
+  endpointUrl: "https://script.google.com/macros/s/AKfycbyU7COYS7DDkbmXmoCz9i7lWZ10MDPQT8QLJNfupqFzBSUK8b963wl1VhLPPy5UR-wv0Q/exec",
 
   // Senha simples entre o site e o robô. Precisa ser IGUAL à WRITE_KEY do Code.gs.
   writeKey: "ariel-pre-2026",
